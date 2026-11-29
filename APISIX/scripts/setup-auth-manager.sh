@@ -102,6 +102,9 @@ PAYLOAD=$(cat <<EOF
   "name": "iot-auth-manager",
   "upstream_id": "iot-auth-manager",
   "uri": "/auth/*",
+  "vars": [
+        ["scheme", "==", "https"]
+  ],
   "plugins": {
     "proxy-rewrite": {
       "regex_uri": ["^/auth/(.*)$", "/\$1"]
