@@ -1,0 +1,155 @@
+[
+    {
+        "id": "12278338c0176409",
+        "type": "tab",
+        "label": "MQTT Auth Test",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "b8696c28b2719c3e",
+        "type": "mqtt in",
+        "z": "12278338c0176409",
+        "name": "",
+        "topic": "authtest",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "744451b64243f0ec",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 320,
+        "y": 180,
+        "wires": [
+            [
+                "1e71edb235e39280"
+            ]
+        ]
+    },
+    {
+        "id": "1e71edb235e39280",
+        "type": "function",
+        "z": "12278338c0176409",
+        "name": "function 6",
+        "func": "\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 260,
+        "wires": [
+            [
+                "23221b65858ecb34"
+            ]
+        ]
+    },
+    {
+        "id": "23221b65858ecb34",
+        "type": "debug",
+        "z": "12278338c0176409",
+        "name": "debug 7",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 800,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "04c3745f2ea1d1ec",
+        "type": "mqtt in",
+        "z": "12278338c0176409",
+        "name": "",
+        "topic": "authtest-tls",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "744451b64243f0ec",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 330,
+        "y": 380,
+        "wires": [
+            [
+                "1e71edb235e39280",
+                "ddf85cefda8f46dc"
+            ]
+        ]
+    },
+    {
+        "id": "ddf85cefda8f46dc",
+        "type": "debug",
+        "z": "12278338c0176409",
+        "name": "debug 8",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 540,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "afd442c39f0a4bd0",
+        "type": "mqtt in",
+        "z": "12278338c0176409",
+        "name": "",
+        "topic": "authtest",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "744451b64243f0ec",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 340,
+        "y": 580,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "744451b64243f0ec",
+        "type": "mqtt-broker",
+        "name": "Mosquitto Local",
+        "broker": "mosquitto",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    }
+]
