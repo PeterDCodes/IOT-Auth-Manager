@@ -1,8 +1,23 @@
 -- IOT-AUTH-MANAGER demo seed data
--- Assumes seed-v2.sql schema already exists.
+-- Assumes seed.sql schema already exists.
 -- Safe to rerun: uses deterministic device UUIDs and ON CONFLICT handling.
 
 BEGIN;
+
+--JWT Type Configs
+INSERT INTO config (
+    dt_created,
+    name,
+    issuer,
+    audience,
+    expires_in,
+    dt_modified,
+    active
+)
+VALUES
+    ('2026-11-23 22:34:00.865692-06', 'default', 'IOT-AUTH-MANAGER', 'default', '15m', NULL, TRUE),
+    ('2026-11-23 22:42:49.761608-06', 'mdata', 'IOT-AUTH-MANAGER', 'mdata', '1d', NULL, TRUE),
+    ('2026-11-24 01:23:48.123409-06', 'mqtt', 'IOT-AUTH-MANAGER', 'broker', '1d', NULL, TRUE);
 
 -- Device types
 INSERT INTO device_type (cd_device_type, ds_type)

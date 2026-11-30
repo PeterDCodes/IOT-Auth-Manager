@@ -19,3 +19,9 @@ test-service:
 
 test-example:
 	node --test test/exampleTest.js
+
+seed:
+	cd service && npm run seed
+
+seed-records:
+	cd service && npm run seed-records
