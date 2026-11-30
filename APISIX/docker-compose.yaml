@@ -42,7 +42,6 @@ services:
       - apisix
 
 
-
   iot-auth-manager:
     image: iot-auth-manager:v2.0.0
     container_name: iot-auth-manager
@@ -63,7 +62,13 @@ services:
     networks:
       - apisix
 
-
+  # Basic mosquitto mqtt broker set up
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: mosquitto
+    restart: unless-stopped
+    networks:
+      - apisix
 
   # Example of an API Protected by APISIX
   example-api:
