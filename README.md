@@ -1,6 +1,12 @@
 # IOT Auth Manager
 
-PostgreSQL-backed device authentication using RS256 JWTs. The auth service signs tokens with its private key; APIs verify them with the published public key.
+Manage industrial IoT devices and the services they use through a single Apache APISIX gateway. Devices can register, refresh credentials, call HTTPS APIs, and connect to MQTT brokers through the same gateway. This gives manufacturing and industrial teams one place to manage authentication, TLS, and routing for two common industrial protocols.
+
+## Overview
+
+- **Manage device identities.** IOT Auth Manager stores device registrations in PostgreSQL and issues short-lived RS256 JSON Web Tokens (JWTs).
+- **Secure APIs and MQTT with the same device credentials.** APISIX checks tokens on HTTPS requests with its built-in `jwt-auth` plugin. The custom `mqtt-auth-proxy` plugin checks tokens when devices connect over MQTT with TLS. The gateway forwards authenticated traffic to the API or broker.
+- **Extend the gateway with plugins.** The shared gateway provides a place to add logging and monitoring through APISIX plugins as the deployment grows.
 
 <img width="2312" height="1284" alt="image" src="https://github.com/user-attachments/assets/ffdfdf13-ab05-4170-8954-ca1804a8ee55" />
 
