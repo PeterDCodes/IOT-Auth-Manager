@@ -28,10 +28,11 @@ The service runs at `http://localhost:3000`.
 
 ## Documentation
 
+- [Docker project setup](docs/docker-project.md) - Compose services, port mappings, and PostgreSQL setup.
 - [Deployment](docs/deployment.md) - single-site and multi-site IIoT deployment models, capabilities, and operational limits.
 - [JWT token configurations](docs/jwt-token-configs.md) - set up default and named configurations in PostgreSQL and select them when refreshing a token.
 - [MQTT authentication through APISIX](docs/mqtt-authentication.md) - shared JWT authentication for HTTP APIs and MQTT, and private broker access.
-- [TLS in APISIX](docs/apisix-tls.md) - HTTPS for IOT Auth Manager, MQTT over TLS, and certificate trust.
+- [TLS in APISIX](docs/tls.md) - HTTPS for IOT Auth Manager, MQTT over TLS, and certificate trust.
 
 ## Authentication contract
 
