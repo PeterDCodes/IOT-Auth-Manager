@@ -2,9 +2,12 @@
 
 set -euo pipefail
 
-cd "$(dirname "${BASH_SOURCE[0]}")/.."
-if [[ -f .env ]]; then
-  source ./.env
+ENV_FILE=".env"
+
+if [[ -f "$ENV_FILE" ]]; then
+  set -a
+  source "./$ENV_FILE"
+  set +a
 fi
 
 : "${ADMIN_KEY:?Set ADMIN_KEY in APISIX/.env or in the environment}"
@@ -20,7 +23,7 @@ if [[ ! -r "$PUB_KEY_PATH" || ! -s "$PUB_KEY_PATH" ]]; then
 fi
 if [[ "$MQTT_PROTOCOL_LEVEL" != 4 && "$MQTT_PROTOCOL_LEVEL" != 5 ]]; then
   printf 'MQTT_PROTOCOL_LEVEL must be 4 (MQTT 3.1.1) or 5 (MQTT 5).\n' >&2
-  exit 1
+  exit 2
 fi
 
 route_id=mqtt-route-proxy

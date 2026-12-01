@@ -62,6 +62,7 @@ export const validateClientSecret=async(uuid, secret)=>{
  */
 export const signAccessToken = async(uuid, config="default") => {
   
+  //TODO - This looks like a bug. If there is no token, then should just pull from the .env default settings?
   const settings = await loadTokenConfig(config)
   if (!settings) {
     return null
