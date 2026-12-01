@@ -4,39 +4,7 @@ The basic Docker deployment consists of the standard services required to run Ap
 
 For more on APISIX deployment, see the [Apache APISIX documentation](https://apisix.apache.org/).
 
-```mermaid
----
-config:
-  layout: elk
----
-flowchart LR
-    subgraph Docker["Docker Compose Project"]
-        direction TB
-
-        APISIX["apisix"]
-        ETCD["apisix-etcd"]
-        AUTH["iot-auth-manager"]
-        MQTT["mosquitto"]
-        API["example_api"]
-
-        APISIX ~~~ ETCD
-        ETCD ~~~ AUTH
-        AUTH ~~~ MQTT
-        MQTT ~~~ API
-    end
-
-    APISIX --> P1[":9080"] --- D1["Default HTTP Port for APISIX"]
-    APISIX --> P2[":9180"] --- D2["Default HTTP Admin Port for APISIX"]
-    APISIX --> P3[":9433"] --- D3["Default HTTPS Port"]
-    APISIX --> P4[":9100"] --- D4["TCP Streaming Port"]
-
-    style Docker fill:#191e30,stroke:#2448bb,color:#fff
-    style APISIX fill:#222d24,stroke:#44995c,color:#fff
-    style ETCD fill:#222d24,stroke:#44995c,color:#fff
-    style AUTH fill:#302e20,stroke:#a5a550,color:#fff
-    style MQTT fill:#203030,stroke:#45999c,color:#fff
-    style API fill:#302020,stroke:#b54444,color:#fff
-```
+<img width="1634" height="900" alt="image" src="https://github.com/user-attachments/assets/49628ac6-b481-4751-82d8-5abde535531a" />
 
 ## Services
 
