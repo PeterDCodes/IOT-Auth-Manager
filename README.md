@@ -8,7 +8,7 @@ Manage industrial IoT devices and the services they use through a single Apache 
 - **Secure APIs and MQTT with the same device credentials.** APISIX checks tokens on HTTPS requests with its built-in `jwt-auth` plugin. The custom `mqtt-auth-proxy` plugin checks tokens when devices connect over MQTT with TLS. The gateway forwards authenticated traffic to the API or broker.
 - **Extend the gateway with plugins.** The shared gateway provides a place to add logging and monitoring through APISIX plugins as the deployment grows.
 
-<img width="2312" height="1284" alt="image" src="https://github.com/user-attachments/assets/ffdfdf13-ab05-4170-8954-ca1804a8ee55" />
+<img width="2100" height="822" alt="image" src="https://github.com/user-attachments/assets/7f8a3fdc-2b71-4cb5-a56c-f8f78aa25441" />
 
 
 ## Directory Structure
