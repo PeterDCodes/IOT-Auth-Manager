@@ -2,7 +2,7 @@
 
 PostgreSQL-backed device authentication using RS256 JWTs. The auth service signs tokens with its private key; APIs verify them with the published public key.
 
-<img width="2312" height="1284" alt="image" src="https://github.com/user-attachments/assets/ffdfdf13-ab05-4170-8954-ca1804a8ee55" />
+<img width="2100" height="822" alt="image" src="https://github.com/user-attachments/assets/7f8a3fdc-2b71-4cb5-a56c-f8f78aa25441" />
 
 
 ## Directory Structure
