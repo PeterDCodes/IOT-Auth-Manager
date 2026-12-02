@@ -2,7 +2,7 @@ import { getDeviceAuthenticationByUuid, validateHash } from "../devices/data.js"
 import jwt from "jsonwebtoken"
 import database from "../../data/database.js"
 
-import { getPrivateKey } from "../../../keys/helpers.js"
+import {getPrivateKey}  from "../../keys/helpers.js"
 
 
 /**

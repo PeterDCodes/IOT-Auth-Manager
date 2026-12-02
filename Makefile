@@ -10,7 +10,7 @@ docker-server:
 	cd service && docker compose up -d --build
 
 keys:
-	cd service/keys && ./makeKeys.sh
+	cd src/keys && ./makeKeys.sh
 
 test: test-service test-example
 

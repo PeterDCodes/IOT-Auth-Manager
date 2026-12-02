@@ -10,7 +10,7 @@ app.use(express.json());
 import {
   KeyManager,
   createAuthenticate
-} from "auth-middleware";
+} from "middleware";
 
 
 const startServer=async()=>{
