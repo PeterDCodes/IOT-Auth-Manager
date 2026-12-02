@@ -12,9 +12,9 @@ Manage industrial IoT devices and the services they use through a single Apache 
 
 
 ## Directory Structure
-- clients - implementation of client devices registering to service and maintaing secret, refresh, etc.
-- middelware - Standard authenticate middelwear and example of how to use in express projects
-- service - Main DIR containing the authentication mmanager service
+- clients - implementation of client devices registering with the service and maintaining secrets, refresh, etc.
+- middleware - Standard authentication middleware and an example of how to use it in Express projects
+- service - Main DIR containing the authentication manager service
 
 ## Setup
 
