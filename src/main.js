@@ -15,7 +15,7 @@ import { deviceDeploymentRoutes } from "./domains/deviceDeployments/index.js"
 import { metaRoutes } from "./domains/metadata/index.js"
 
 //Keys Helpers
-import { getPrivateKey } from "../keys/helpers.js"
+import { getPrivateKey } from "./keys/helpers.js"
 
 import pinoHttp from "pino-http";
 

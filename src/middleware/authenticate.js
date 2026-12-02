@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken"
-import {logReq} from "auth-middleware"
+import {logReq} from "../.."
 
-
+//TODO - turn this into a standard auth checker class instead of exported function?? Is that possible with express middlewares?
 //Configures the authentication middlewear function
 export const createAuthenticate = ({
   publicKey,

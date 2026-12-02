@@ -12,7 +12,6 @@ export class KeyManager {
     #storepath;
     #endpoint;
 
-
     /**
      * 
      * @param {string} storepath the intended path to store JWK
