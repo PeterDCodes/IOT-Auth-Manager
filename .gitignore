@@ -1,0 +1,13 @@
+package-lock.json
+node_modules/
+
+.env
+
+*.pem
+
+*.crt
+*.key
+
+
+middleware/jwks.json
+middleware/jwks.json
