@@ -11,19 +11,21 @@ PostgreSQL-backed device authentication using RS256 JWTs. The auth service signs
 
 ## Setup
 
-From `service/`:
+From the project root, install Node.js 22 or later and run:
 
 ```sh
 cp .env-sample .env
-./keys/makeKeys.sh
-npm install
-npm run seed
-npm start
+make keys
+npm ci
 ```
 
-Set `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD`, `JWT_PRIVATE_KEY_PATH`, `JWT_PUBLIC_KEY_PATH`, `EXPIRES_IN`, `ISSUER`, and `AUDIENCE` in `.env`. `REGISTRATION_CODE` is optional.
+Set the PostgreSQL connection settings and JWT issuer, audience, and expiry in `.env`. `REGISTRATION_CODE` is optional. For a new PostgreSQL database, run `npm run seed` once before starting the service.
 
-The service runs at `http://localhost:3000`.
+Run locally with `make server`, or run with Docker Compose using `make docker-server`. Both publish the service at http://localhost:3000.
+
+`JWT_PRIVATE_KEY_PATH` and `JWT_PUBLIC_KEY_PATH` accept paths relative to the project root or absolute paths on the host. The sample points to the files created by `make keys`. Generate keys once for a new installation. Running `make keys` again replaces the signing key pair. Docker Compose mounts the configured files read-only.
+
+Local startup uses `PGHOST`. Docker defaults to `host.docker.internal` for PostgreSQL running on the host. Set `DOCKER_PGHOST` in `.env` if the container should reach PostgreSQL at another hostname. PostgreSQL must accept connections from the container.
 
 ## Documentation
 

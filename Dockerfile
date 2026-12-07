@@ -1,17 +1,11 @@
-# 1. Choose the base operating system or runtime environment
 FROM node:22-alpine
 
-# 2. Set the working directory inside the container
 WORKDIR /app
 
-# 3. Copy your project files from your computer into the container
-COPY . .
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
 
-# 4. Run commands needed to install dependencies or setup the app
-RUN npm install
+COPY src ./src
 
-# 5. Tell the container which network port to expose
 EXPOSE 3000
-
-# 6. Define the command that starts your application
-CMD ["npm", "start"]
+CMD ["node", "src/main.js"]

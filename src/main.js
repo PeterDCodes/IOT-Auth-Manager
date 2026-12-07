@@ -15,7 +15,7 @@ import { deviceDeploymentRoutes } from "./domains/deviceDeployments/index.js"
 import { metaRoutes } from "./domains/metadata/index.js"
 
 //Keys Helpers
-import { getPrivateKey } from "./keys/helpers.js"
+import { getPrivateKey, getPublicKey } from "./keys/helpers.js"
 
 import pinoHttp from "pino-http";
 
@@ -52,8 +52,9 @@ app.use(function(req, res, next) {
 const startServer=async()=>{
   
   try{
-    //Confirm Key status. TODO do i still need this??
+    // Confirm both JWT key files are readable
     getPrivateKey()
+    getPublicKey()
     //Check DB Connection
     await verifyDatabaseConnection()
 

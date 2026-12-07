@@ -1,5 +1,5 @@
 import pg from "pg"
-import "dotenv/config"
+import "../config.js"
 
 const { Pool } = pg
 const requiredDatabaseVariables = [
