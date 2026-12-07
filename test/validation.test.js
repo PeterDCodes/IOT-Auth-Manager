@@ -61,9 +61,13 @@ test("refresh requires a UUID and generated secret", () => {
     /uuid must be a valid UUID/
   )
   assert.throws(
+    () => validateRefresh({ uuid: "123e4567-e89b-42d3-a456-426614174000", secret: "short" }),
+    /secret must be a valid secret/
+  )
+  assert.throws(
     () => validateRefresh({
       uuid: "123e4567-e89b-42d3-a456-426614174000",
-      secret: "short",
+      secret: "a".repeat(64),
       extra: true
     }),
     /must only include uuid and secret/

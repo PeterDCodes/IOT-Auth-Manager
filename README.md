@@ -1,6 +1,7 @@
 # IOT Auth Manager
 
-PostgreSQL-backed device authentication using RS256 JWTs. The auth service signs tokens with its private key; APIs verify them with the published public key.
+IOT Auth Manager is a PostgreSQL-backed authentication service for IoT devices. It registers devices, verifies their credentials, and issues RS256-signed JWTs with configurable audiences and lifetimes. API gateways such as APISIX and downstream services can verify those tokens using the published public key.
+
 
 <img width="2312" height="1284" alt="image" src="https://github.com/user-attachments/assets/ffdfdf13-ab05-4170-8954-ca1804a8ee55" />
 
@@ -34,13 +35,13 @@ Local startup uses `PGHOST`. Docker defaults to `host.docker.internal` for Postg
 
 ## Authentication contract
 
-1. Register a device and retain its `cd_device` and `secret`.
-2. Send those credentials to `/auth/refresh` to receive an RS256 access token.
+1. Register a device with `authenticate: 1` and retain the returned `uuid` and `secret`.
+2. Send those credentials to `/refresh` to receive an RS256 access token.
 3. Send the token to protected APIs as `Authorization: Bearer <access_token>`.
 
 <img width="2474" height="1062" alt="image" src="https://github.com/user-attachments/assets/1815f437-4f49-40f9-90fc-82de74ad82dc" />
 
-The token contains `cd_device`, `sub`, `iss`, `aud`, `iat`, and `exp`. APIs must verify the RS256 signature, issuer, audience, and expiry.
+The token contains `uuid`, `sub`, `iss`, `aud`, `iat`, and `exp`. APIs must verify the RS256 signature, issuer, audience, and expiry.
 
 ## Routes
 
@@ -48,16 +49,17 @@ The token contains `cd_device`, `sub`, `iss`, `aud`, `iat`, and `exp`. APIs must
 
 Returns `200` with `IOT-AUTH-SERVER` as plain text.
 
-### `POST /auth/register`
+### `POST /register`
 
 Request body:
 
 ```json
 {
   "name": "Sensor 1",
-  "serial": "SN-001",
+  "serial_number": "SN-001",
   "mac_addr": "00:00:00:00:00:01",
-  "device_ip": "192.0.2.10"
+  "ip": "192.0.2.10",
+  "authenticate": 1
 }
 ```
 
@@ -67,20 +69,22 @@ Returns `200`:
 
 ```json
 {
-  "message": "Device successfully Registered!",
-  "cd_device": 1,
+  "message": "Device successfully registered and authenticated",
+  "uuid": "123e4567-e89b-42d3-a456-426614174000",
   "secret": "device-secret"
 }
 ```
 
+With `authenticate: 1`, the service creates an authentication record and returns the UUID and secret. Omit `authenticate` to register an inventory record only.
+
 Returns `400` for missing fields or `403` for an invalid registration code.
 
-### `POST /auth/refresh`
+### `POST /refresh`
 
 Request body:
 
 ```json
-{ "cd_device": 1, "secret": "device-secret" }
+{ "uuid": "123e4567-e89b-42d3-a456-426614174000", "secret": "device-secret" }
 ```
 
 Returns `200`:
@@ -97,9 +101,11 @@ Returns `400` for missing credentials or `403` when the device is unknown, inact
 
 ### `GET /devices`
 
-Returns `200` with an array of devices. Each device contains `cd_device`, `name`, `serial`, `mac_addr`, `device_ip`, `dt_created`, `dt_modified`, `last_refresh`, and `active`. `last_refresh` is `null` until the device successfully requests an access token, then contains the UTC timestamp of the most recent successful refresh. Secret hashes are not returned.
+Returns `200` with an array of device inventory records. Each record contains `uuid`, `name`, `asset_code`, `type`, `model`, `serial_number`, `mac_addr`, `ip`, `dt_record`, and `dt_updated`.
 
-### `GET /devices/:cd_device`
+The `device_authentication` table stores the timestamp of the most recent successful refresh in `dt_last_refresh`. Device reads omit authentication state and secret hashes.
+
+### `GET /devices/:uuid`
 
 Returns `200` with one device in the same shape, or `404` if it does not exist.
 
@@ -127,7 +133,7 @@ const authenticate = createAuthenticate({
 })
 
 app.get("/protected", authenticate, (req, res) => {
-  res.json({ cd_device: req.auth.cd_device })
+  res.json({ uuid: req.auth.uuid })
 })
 ```
 
