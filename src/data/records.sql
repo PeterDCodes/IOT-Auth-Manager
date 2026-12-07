@@ -1,5 +1,5 @@
 -- IOT-AUTH-MANAGER demo seed data
--- Assumes seed-v2.sql schema already exists.
+-- Assumes seed.sql schema already exists.
 -- Safe to rerun: uses deterministic device UUIDs and ON CONFLICT handling.
 
 BEGIN;
