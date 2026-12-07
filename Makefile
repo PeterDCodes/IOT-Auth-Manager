@@ -1,13 +1,13 @@
 .PHONY: server example docker-server keys test test-service test-example
 
 server:
-	cd service && npm start
+	npm start
 
 example:
-	cd middleware && npm run example
+	cd examples && npm run service.js
 
-docker-server:
-	cd service && docker compose up -d --build
+docker:
+	docker compose up -d --build
 
 keys:
 	cd src/keys && ./makeKeys.sh
