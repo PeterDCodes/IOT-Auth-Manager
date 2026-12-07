@@ -30,7 +30,6 @@ Local startup uses `PGHOST`. Docker defaults to `host.docker.internal` for Postg
 
 ## Documentation
 
-- [Deployment](docs/deployment.md) - single-site and multi-site IIoT deployment models, capabilities, and operational limits.
 - [JWT token configurations](docs/jwt-token-configs.md) - set up default and named configurations in PostgreSQL and select them when refreshing a token.
 
 ## Authentication contract
