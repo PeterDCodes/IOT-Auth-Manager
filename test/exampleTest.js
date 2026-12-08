@@ -24,17 +24,8 @@ test("middleware example is reachable through its public route", async() => {
   assert.equal((await response.text()).trim(), "PUBLIC ROUTE")
 })
 
-test("GET /protected requires a device ID", async() => {
-  const response = await request("/protected")
-
-  assert.equal(response.status, 401)
-  assert.deepEqual(await response.json(), { error: "Device ID required" })
-})
-
 test("GET /protected requires a bearer token", async() => {
-  const response = await request("/protected", {
-    headers: { "x-device-id": "1" }
-  })
+  const response = await request("/protected")
 
   assert.equal(response.status, 401)
   assert.deepEqual(await response.json(), { error: "Bearer access token required" })
@@ -43,7 +34,6 @@ test("GET /protected requires a bearer token", async() => {
 test("GET /protected rejects an invalid bearer token", async() => {
   const response = await request("/protected", {
     headers: {
-      "x-device-id": "1",
       authorization: "Bearer invalid-token"
     }
   })
@@ -52,7 +42,7 @@ test("GET /protected rejects an invalid bearer token", async() => {
   assert.deepEqual(await response.json(), { error: "Invalid or expired access token" })
 })
 
-test("GET /protected accepts a valid service credential", async() => {
+test("GET /protected accepts a valid bearer token on its own", async() => {
   const registrationResponse = await requestService(SERVICE_URL, "/register", {
     method: "POST",
     headers: registrationHeaders(),
@@ -76,7 +66,6 @@ test("GET /protected accepts a valid service credential", async() => {
 
   const response = await request("/protected", {
     headers: {
-      "x-device-id": uuid,
       authorization: `Bearer ${access_token}`
     }
   })

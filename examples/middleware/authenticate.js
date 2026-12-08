@@ -1,13 +1,13 @@
 import jwt from "jsonwebtoken"
-import {logReq} from "../.."
+import { logReq } from "./authLogging.js"
 
 //TODO - turn this into a standard auth checker class instead of exported function?? Is that possible with express middlewares?
 //Configures the authentication middlewear function
 export const createAuthenticate = ({
   publicKey,
   algorithm = "RS256",
-  issuer = "client-register",
-  audience = "device-apis"
+  issuer = "IOT-AUTH-MANAGER",
+  audience = "IOT-DEVICE"
 } = {}) => {
 
   //Factory Checks
@@ -20,20 +20,6 @@ export const createAuthenticate = ({
 
   return (req, res, next) => {
 
-    //Header requires x-device-id (cd_device)
-    const device_id = req.headers['x-device-id']
-    if(!device_id){
-      const msg = "Device ID required"
-      logReq({
-        level: "warn",
-        msg: msg,
-        req: req
-      });
-      return res.status(401).json({
-        error: msg
-      })
-    }
-
     //Checks incomming request for bearer token header
     const authorization = req.headers.authorization
     const match = authorization?.match(/^Bearer ([^\s]+)$/i)
@@ -41,7 +27,6 @@ export const createAuthenticate = ({
       const msg = "Bearer access token required"
       logReq({
         level: "warn",
-        device_id: device_id, 
         msg: msg,
         req: req
       });
@@ -60,7 +45,7 @@ export const createAuthenticate = ({
       const msg = "Valid Request";
       logReq({
         level: "info",
-        device_id: device_id, 
+        device_id: req.auth.uuid,
         msg: msg,
         req: req
       });
@@ -71,7 +56,6 @@ export const createAuthenticate = ({
       const msg = "Invalid or expired access token"
       logReq({
         level: "warn",
-        device_id: device_id, 
         msg: msg,
         req: req
       });

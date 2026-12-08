@@ -1,17 +1,12 @@
 //Example implementation of an API that uses the AUTH service JWKS
 import express from "express"
 import cors from "cors"
+import { KeyManager, createAuthenticate } from "./middleware/index.js"
+
 const app = express();
 const port = 3001;
 app.use(cors());
 app.use(express.json());
-
-//Key manager
-import {
-  KeyManager,
-  createAuthenticate
-} from "middleware";
-
 
 const startServer=async()=>{
   try{
@@ -24,8 +19,8 @@ const startServer=async()=>{
       const publicKey = await keyManager.fetchAndStore()
 
       //I only want to accept tokens issued by Peters Auth Manager and I only want tokens that are meant for Peters Official Services
-      const issuer = "PETERS-AUTH-MANAGER"
-      const audience = "PETERS-OFFICIAL-SERVICES"
+      const issuer = "IOT-AUTH-MANAGER"
+      const audience = "IOT-DEVICE"
       const authenticate = createAuthenticate({
             publicKey,
             issuer,
@@ -41,7 +36,7 @@ const startServer=async()=>{
 
 
       const server = app.listen(port, () => {
-        console.log(`AUTH Service listening on port ${port}`);
+        console.log(`Example Service listening on port ${port}`);
       });
 
       server.on("error", (error) => {

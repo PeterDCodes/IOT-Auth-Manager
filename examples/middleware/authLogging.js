@@ -3,6 +3,7 @@
 
 //TODO - rebuild this as n object to handle all custom logging needs?
 
+import { randomUUID } from "node:crypto"
 import pino from "pino";
 
 export const authLogger = pino({
@@ -14,7 +15,7 @@ export const authLogger = pino({
 export const logReq=({level='info', device_id=null, req=null, msg=null})=>{
 
     //Generate a request_id
-    const request_id = crypto.randomUUID()
+    const request_id = randomUUID()
     //Get required information from the req
     const req_info = getReqInfo(req);
 
