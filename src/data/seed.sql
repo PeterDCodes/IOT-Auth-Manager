@@ -65,6 +65,21 @@ CREATE TABLE IF NOT EXISTS "device_deployment" (
       REFERENCES "device"("device_uuid")
 );
 
+CREATE TABLE IF NOT EXISTS "config" (
+  "cd_config" INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  "dt_created" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  "name" TEXT NOT NULL,
+  "issuer" TEXT NOT NULL,
+  "audience" TEXT NOT NULL,
+  "expires_in" TEXT NOT NULL,
+  "dt_modified" TIMESTAMPTZ,
+  "active" BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+CREATE INDEX IF NOT EXISTS "IX_config_active_name_created"
+  ON "config" ("name", "dt_created" DESC, "cd_config" DESC)
+  WHERE "active" = TRUE;
+
 CREATE UNIQUE INDEX IF NOT EXISTS "UQ_device_name"
   ON "device" (LOWER("ds_device_name"));
 
