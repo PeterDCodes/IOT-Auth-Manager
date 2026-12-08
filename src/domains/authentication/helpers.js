@@ -8,7 +8,7 @@ import {getPrivateKey}  from "../../keys/helpers.js"
 /**
  * Loads the newest active token configuration with the given name.
  * @param {string} configName configuration name
- * @returns {Promise<object|null>} token settings, or null if no active config exists
+ * @returns {Promise<object|undefined>} token settings, or undefined if no active config exists
  */
 export const loadTokenConfig=async(configName)=>{
   const { rows: [config] } = await database.query(`
@@ -19,16 +19,7 @@ export const loadTokenConfig=async(configName)=>{
     LIMIT 1
   `, [configName])
 
-  if (!config) {
-    return null
-  }
-
-  return {
-    signingKey: getPrivateKey(),
-    algorithm: "RS256",
-    token_type: "Bearer",
-    ...config
-  }
+  return config
 }
 
 
@@ -58,14 +49,27 @@ export const validateClientSecret=async(uuid, secret)=>{
  * Signs a JWT access token and returns it with its credential metadata.
  * @param {string} uuid
  * @param {string} config the name of the token config to use
- * @returns {Promise<{access_token: string, token_type: string, expires_in: string, config: string}|null>}
+ * @returns {Promise<{access_token: string, token_type: string, expires_in: string, config: string}>}
  */
-export const signAccessToken = async(uuid, config="default") => {
-  
-  const settings = await loadTokenConfig(config)
-  if (!settings) {
-    return null
+export const signAccessToken = async(uuid, configName="default") => {
+  const config = await loadTokenConfig(configName)
+  const tokenSettings = config ?? {
+    issuer: process.env.ISSUER,
+    audience: process.env.AUDIENCE,
+    expires_in: process.env.EXPIRES_IN
   }
+  if (!config && (!tokenSettings.issuer?.trim() ||
+      !tokenSettings.audience?.trim() || !tokenSettings.expires_in?.trim())) {
+    throw new Error("Set ISSUER, AUDIENCE, and EXPIRES_IN for default JWT signing")
+  }
+
+  const settings = {
+    signingKey: getPrivateKey(),
+    algorithm: "RS256",
+    token_type: "Bearer",
+    ...tokenSettings
+  }
+
 
   //jwt.sign(payload, secretOrPrivateKey, [options, callback])
   const access_token = jwt.sign(
@@ -89,7 +93,7 @@ export const signAccessToken = async(uuid, config="default") => {
     access_token,
     token_type: settings.token_type,
     expires_in: settings.expires_in,
-    config
+    config: config ? configName : "default"
   }
 }
 
@@ -97,7 +101,7 @@ export const signAccessToken = async(uuid, config="default") => {
 
 
 /**
- * Returns a signed credential, or null if the requested configuration is unavailable.
+ * Returns a signed credential using the selected configuration or environment defaults.
  * @param {string} uuid
  * @param {string} config the name of the token config to use
  * @returns {ReturnType<typeof signAccessToken>}

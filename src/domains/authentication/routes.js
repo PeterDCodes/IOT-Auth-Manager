@@ -67,10 +67,6 @@ router.post("/refresh", async(req, res)=>{
 
     //Build and return credential to client
     const credential = await buildCredential(uuid, config)
-    if (!credential) {
-      return res.status(400).json({ error: "No active token configuration found for the requested config" })
-    }
-
     await updateLastRefresh(uuid)
     return res.status(200).json(credential)
 

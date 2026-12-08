@@ -81,7 +81,7 @@ On success, the service returns `200` with the signed credential.
 }
 ```
 
-Omit `config` to use the default configuration or supply a name to select a different configuration. The service returns `400` for invalid input or if the requested configuration has no active row. It returns `403` if the device is unknown or inactive, or if the secret is invalid. [JWT token configurations](jwt-token-configs.md)
+Omit `config` to select the `default` database configuration or supply a name to select another. If the selected name has no active row, the token uses `ISSUER`, `AUDIENCE`, and `EXPIRES_IN` from `.env`, and the response reports `config: "default"`. The service returns `400` for invalid input. It returns `403` if the device is unknown or inactive, or if the secret is invalid. [JWT token configurations](jwt-token-configs.md)
 
 ## Read APIs
 

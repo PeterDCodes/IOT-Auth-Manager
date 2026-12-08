@@ -1,6 +1,6 @@
 # JWT token configurations
 
-IOT Auth Manager reads token configurations from the PostgreSQL `config` table each time an authenticated device calls `POST /refresh`. Each configuration sets the token's issuer, audience, and lifetime. Devices that omit `config` receive a token signed using the `default` configuration.
+IOT Auth Manager reads token configurations from the PostgreSQL `config` table each time an authenticated device calls `POST /refresh`. Each configuration sets the token's issuer, audience, and lifetime. Requests that omit `config` look up the `default` row. If the requested name has no active row, the service uses `ISSUER`, `AUDIENCE`, and `EXPIRES_IN` from `.env`.
 
 ## Create the table and add configurations
 
@@ -10,7 +10,7 @@ From the repository root, run the [database seed](../src/data/seed.sql) against 
 npm run seed
 ```
 
-On a fresh setup, insert an active `default` row and any named configurations you want to offer. The example below creates a 15-minute default token and a one-day token for the `mdata` audience. Apply these inserts once. Repeated inserts create additional versions with the same name.
+On a fresh setup, you can insert an active `default` row and any named configurations you want to offer. The example below creates a 15-minute default token and a one-day token for the `mdata` audience. Apply these inserts once. Repeated inserts create additional versions with the same name.
 
 ```sql
 INSERT INTO config (name, issuer, audience, expires_in)
@@ -19,7 +19,7 @@ VALUES
   ('mdata',   'IOT-AUTH-MANAGER', 'mdata',      '1d');
 ```
 
-If you are migrating from environment-based token settings, copy the old `ISSUER`, `AUDIENCE`, and `EXPIRES_IN` values into the default row. All configurations use RS256 and the private key at `JWT_PRIVATE_KEY_PATH`.
+Keep `ISSUER`, `AUDIENCE`, and `EXPIRES_IN` set in `.env` for fallback signing. All configurations use RS256 and the private key at `JWT_PRIVATE_KEY_PATH`.
 
 | Column | How it is used |
 | --- | --- |
@@ -52,7 +52,7 @@ Set `DEVICE_UUID` and `DEVICE_SECRET` to the credentials returned during registr
 }
 ```
 
-Send the access token to protected APIs in the `Authorization: Bearer <signed JWT>` header. A blank or non-string `config`, or a name with no active row, returns HTTP `400`. If a request omits `config` and gets a configuration error, check that an active `default` row exists. A device with inactive authentication or a mismatched secret receives HTTP `403`.
+Send the access token to protected APIs in the `Authorization: Bearer <signed JWT>` header. A blank or non-string `config` returns HTTP `400`. When the environment fallback is used, the response reports `config: "default"`. A device with inactive authentication or a mismatched secret receives HTTP `403`.
 
 ## Match APISIX credentials
 
