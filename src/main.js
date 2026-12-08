@@ -58,9 +58,21 @@ const startServer=async()=>{
     //Check DB Connection
     await verifyDatabaseConnection()
 
-    app.listen(port, () => {
-      console.log(`AUTH Service listening on port ${port}`);
-    });
+    app.listen(port, (error) => {
+    if (error) {
+      const message = error.code === "EADDRINUSE"
+        ? `Port ${port} is already in use`
+        : `Failed to listen on port ${port}`
+
+      logger.error({ err: error }, message)
+      process.exitCode = 1
+      void database.end()
+      return
+    }
+
+  console.log(`AUTH Service listening on port ${port}`)
+})
+
   } catch (error) {
     logger.error({ err: error }, "Failed to launch Auth service")
     await database.end()
