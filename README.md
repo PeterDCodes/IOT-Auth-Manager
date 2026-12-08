@@ -12,21 +12,7 @@ IOT Auth Manager is a PostgreSQL-backed authentication service for IoT devices. 
 
 ## Setup
 
-From the project root, install Node.js 22 or later and run:
-
-```sh
-cp .env-sample .env
-make keys
-npm ci
-```
-
-Set the PostgreSQL connection settings and JWT issuer, audience, and expiry in `.env`. `REGISTRATION_CODE` is optional. For a new PostgreSQL database, run `npm run seed` once before starting the service.
-
-Run locally with `make server`, or run with Docker Compose using `make docker-server`. Both publish the service at http://localhost:3000.
-
-`JWT_PRIVATE_KEY_PATH` and `JWT_PUBLIC_KEY_PATH` accept paths relative to the project root or absolute paths on the host. The sample points to the files created by `make keys`. Generate keys once for a new installation. Running `make keys` again replaces the signing key pair. Docker Compose mounts the configured files read-only.
-
-Local startup uses `PGHOST`. Docker defaults to `host.docker.internal` for PostgreSQL running on the host. Set `DOCKER_PGHOST` in `.env` if the container should reach PostgreSQL at another hostname. PostgreSQL must accept connections from the container.
+Configure PostgreSQL in `.env`, seed the database, and start the service locally or with Docker Compose. [Quickstart](docs/quickstart.md)
 
 ## Documentation
 
