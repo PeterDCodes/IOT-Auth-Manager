@@ -1,6 +1,22 @@
 # IOT Auth Service API
 
-The service stores device inventory separately from authentication state. Run `npm run seed` from this directory to create the v2 PostgreSQL schema.
+The service stores device inventory separately from authentication state. Run `npm run seed` from the repository root to create the v2 PostgreSQL schema.
+
+## Authentication contract
+
+1. Register a device with `authenticate: 1` and retain the returned `uuid` and `secret`.
+2. Send those credentials to `/refresh` to receive an RS256 access token.
+3. Send the token to protected APIs as `Authorization: Bearer <access_token>`.
+
+<img width="2474" height="1062" alt="image" src="https://github.com/user-attachments/assets/1815f437-4f49-40f9-90fc-82de74ad82dc" />
+
+The token contains `uuid`, `sub`, `iss`, `aud`, `iat`, and `exp`. APIs must verify the RS256 signature, issuer, audience, and expiry.
+
+## Health check
+
+`GET /`
+
+Returns `200` with `IOT-AUTH-SERVER` as plain text.
 
 ## Register a device
 
@@ -41,6 +57,8 @@ All other integer values, or an omitted `authenticate`, register inventory only:
 }
 ```
 
+Registration returns `200` on success, `400` for an invalid request, or `403` for an invalid registration code.
+
 ## Refresh an access token
 
 `POST /refresh`
@@ -52,7 +70,18 @@ All other integer values, or an omitted `authenticate`, register inventory only:
 }
 ```
 
-An active authentication record with a matching secret receives the existing credential response containing `access_token`, `token_type`, and `expires_in`. The RS256 token contains a `uuid` claim and uses that UUID as its subject.
+On success, the service returns `200` with the signed credential.
+
+```json
+{
+  "access_token": "eyJ...",
+  "token_type": "Bearer",
+  "expires_in": "15m",
+  "config": "default"
+}
+```
+
+Omit `config` to use the default configuration or supply a name to select a different configuration. The service returns `400` for invalid input or if the requested configuration has no active row. It returns `403` if the device is unknown or inactive, or if the secret is invalid. [JWT token configurations](jwt-token-configs.md)
 
 ## Read APIs
 
@@ -62,3 +91,17 @@ An active authentication record with a matching secret receives the existing cre
 - `GET /device-deployments` and `GET /device-deployments/:cd_deployment`
 
 Collection endpoints return arrays ordered by their database identity. Detail endpoints return `404` when the requested record does not exist. Authentication secret hashes are never included in device responses.
+
+Device collection and detail responses use the same record shape. Each record contains `uuid`, `name`, `asset_code`, `type`, `model`, `serial_number`, `mac_addr`, `ip`, `dt_record`, and `dt_updated`. Device reads omit authentication state. The `device_authentication` table records the most recent successful refresh in `dt_last_refresh`.
+
+## Public signing key
+
+`GET /.well-known/jwks.json`
+
+Returns `200` with the RS256 public key as a JSON Web Key Set. The key has `kid: "auth-key-1"`, `use: "sig"`, and `alg: "RS256"`.
+
+All other routes return `404`.
+
+<img width="2488" height="814" alt="image" src="https://github.com/user-attachments/assets/50b30d15-e84e-4965-bf40-386dc6a6c973" />
+
+For a downstream service example, see the [middleware guide](middleware.md).
