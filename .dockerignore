@@ -1,30 +1,30 @@
-# Dependencies installed in the image
-**/node_modules/
+# Build inputs used by Dockerfile
+**
+!package.json
+!package-lock.json
+!src/
+!src/**
 
-# Local configuration and signing keys
-.env
-.env.*
-.env-*
+# Local configuration, keys, and artifacts inside src/
+**/.env
+**/.env.*
+**/.env-*
+**/.npmrc
 **/*.pem
-
-# Version control and editor files
-.git/
-.gitignore
-.idea/
-.vscode/
+**/*.crt
+**/*.key
+**/*.p12
+**/*.pfx
+**/node_modules
+**/.npm
+**/*.log
+**/coverage
+**/.nyc_output
 **/.DS_Store
 **/._*
+**/Thumbs.db
+**/.idea
+**/.vscode
 **/*~
 **/*.swp
 **/*.swo
-
-# Logs and test output
-**/*.log
-coverage/
-.nyc_output/
-
-# Local orchestration files
-docker-compose*.yaml
-docker-compose*.yml
-compose*.yaml
-compose*.yml
