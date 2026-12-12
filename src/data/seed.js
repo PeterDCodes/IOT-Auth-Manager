@@ -10,7 +10,7 @@ try {
   await database.query(seedSql)
   logger.info("PostgreSQL schema created successfully")
 } catch (error) {
-  logger.error(`Failed to create PostgreSQL schema: ${error.message}`)
+  logger.error(`Failed to create PostgreSQL schema: ${error}`)
   process.exitCode = 1
 } finally {
   await database.end()

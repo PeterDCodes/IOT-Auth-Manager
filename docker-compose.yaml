@@ -1,7 +1,17 @@
 services:
+
+  db-init:
+    image: iot-auth-manager:latest
+    env_file: .env
+    command: sh -c "npm run seed"
+    restart: "no"
+
   iot-auth-manager:
     container_name: IOT-AUTH-MANAGER
-    build: .
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    image: iot-auth-manager:latest
     ports:
       - "3000:3000"
     env_file:
