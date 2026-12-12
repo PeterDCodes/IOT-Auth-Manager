@@ -12,10 +12,11 @@ IOT Auth Manager is a PostgreSQL-backed authentication service for IoT devices. 
 
 ## Setup
 
-Configure PostgreSQL in `.env`, seed the database, and start the service locally or with Docker Compose. [Quickstart](docs/quickstart.md)
+Configure PostgreSQL in `.env` and start the service locally or with Docker Compose. [Quickstart](docs/quickstart.md)
 
 ## Documentation
 
+- [Database seeding](docs/database-seeding.md)
 - [JWT token configurations](docs/jwt-token-configs.md) - set up default and named configurations in PostgreSQL and select them when refreshing a token.
 - [API reference](docs/API.md)
 - [Middleware guide](docs/middleware.md)
